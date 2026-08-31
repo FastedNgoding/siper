@@ -2,7 +2,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, router } from '@inertiajs/react';
 import { User } from '@/types';
 
-export default function Dashboard({ user }: { user: User; }) {
+export default function Dashboard({ user, role }: { user: User; role: string; }) {
     return (
         <AuthenticatedLayout
             header={
@@ -18,6 +18,9 @@ export default function Dashboard({ user }: { user: User; }) {
                     <div className="overflow-hidden bg-white shadow-sm sm:rounded-lg">
                         <div className="p-6 text-gray-900">
                             Hello Ms. { user.name }
+                        </div>
+                        <div className='text-red-400 text-7xl'>
+                            Your role : { role }
                         </div>
                     </div>
                 </div>

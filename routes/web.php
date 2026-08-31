@@ -16,7 +16,8 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard', [
-        "user" => Auth::user() 
+        "user" => Auth::user(),
+        "role" => Auth::user()->role,
     ]);
 })->middleware(['auth'])->name('dashboard');
 
